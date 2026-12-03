@@ -22,16 +22,14 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install pyinstaller
-          pip install customtkinter
-          pip install SpeechRecognition
-          pip install pyjokes
-          pip install edge-tts
-          pip install pyaudio
-          pip install pygame-ce
+          python -m pip install pyinstaller customtkinter SpeechRecognition pyjokes edge-tts pyaudio pygame-ce
 
       - name: Build Windows EXE
-        run: pyinstaller --onefile --windowed --hidden-import=pyaudio --collect-all=pyaudio --collect-all=pygame gui.py
+        run: >-
+          pyinstaller --noconfirm --clean --onefile --windowed --name ProgB
+          --hidden-import=pyaudio --collect-all=pyaudio --collect-all=pygame
+          --collect-all=customtkinter --collect-all=edge_tts
+          --collect-all=speech_recognition gui.py
 
       - name: Upload Windows Build
         uses: actions/upload-artifact@v4
@@ -61,16 +59,14 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install pyinstaller
-          pip install customtkinter
-          pip install SpeechRecognition
-          pip install pyjokes
-          pip install edge-tts
-          pip install pyaudio
-          pip install pygame-ce
+          python -m pip install pyinstaller customtkinter SpeechRecognition pyjokes edge-tts pyaudio pygame-ce
 
       - name: Build Linux Binary
-        run: pyinstaller --onefile --hidden-import=pyaudio --collect-all=pyaudio --collect-all=pygame gui.py
+        run: >-
+          pyinstaller --noconfirm --clean --onefile --name ProgB
+          --hidden-import=pyaudio --collect-all=pyaudio --collect-all=pygame
+          --collect-all=customtkinter --collect-all=edge_tts
+          --collect-all=speech_recognition gui.py
 
       - name: Upload Linux Build
         uses: actions/upload-artifact@v4
