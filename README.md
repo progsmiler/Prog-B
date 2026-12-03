@@ -3,7 +3,9 @@
 Prog B is a voice assistant with a desktop interface. Run `gui.py` to start it.
 Press **Start Prog B**, then speak a command or type one in the command field and
 press **Send** (or Enter). The **Stop Prog B** button stops listening and audio
-playback. Typed commands are also available when no microphone is detected.
+playback. Voice capture pauses while Prog B speaks to avoid hearing audio from
+the computer's speakers. Speaker monitor/loopback inputs are skipped when
+choosing a microphone. Typed commands remain available if no microphone is found.
 
 Supported commands include:
 
